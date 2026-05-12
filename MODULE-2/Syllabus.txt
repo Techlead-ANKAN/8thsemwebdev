@@ -1,0 +1,10 @@
+Node.js Basics features: Variables and Buffer, Core modules of Node, Using Process Module, Request and Response Objects, Rendering Content, Using Event Emitter, Node.js File System, Data Access from MySql and MongoDB. 
+
+Practical things to be done after 8th may
+
+Overview of Express Js : Web framework, What are middlewares in Node.Js and How they work, Introduction to Express Js and its advantages, Creation of simple web application using Express.js, Application-level middleware, Error-handling middleware, Built-in middleware in Express, Using Middleware, Creating Your Own Express.js Middleware, Routes and Controller.
+
+=================================================
+PRACTICAL PART:
+1) Proper code of middlewares (implementing diff types and requirements)
+2) Proper coding

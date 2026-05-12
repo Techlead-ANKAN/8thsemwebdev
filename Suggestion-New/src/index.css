@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f8f4ee;
+  --bg-accent: #ecf3f2;
+  --surface: #fffdf8;
+  --card: #fff7ec;
+  --prompt-bg: #fbf6ee;
+  --border: #e5d9c8;
+  --ink: #1f1b16;
+  --muted: #514b42;
+  --accent: #0f766e;
+  --accent-2: #d97706;
+  --code-bg: #111827;
+  --code-text: #e5e7eb;
+  --shadow: 0 16px 30px rgba(24, 24, 18, 0.12);
+  --shadow-soft: 0 8px 18px rgba(24, 24, 18, 0.08);
+  --radius: 16px;
+
+  --font-body: 'Manrope', sans-serif;
+  --font-heading: 'DM Serif Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  font: 16px/1.6 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 450px at 10% -10%, rgba(15, 118, 110, 0.18), transparent 60%),
+    radial-gradient(700px 400px at 90% 0%, rgba(217, 119, 6, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg), var(--bg-accent));
+  color: var(--ink);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 0;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+pre,
+code {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 720px) {
+  :root {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+}

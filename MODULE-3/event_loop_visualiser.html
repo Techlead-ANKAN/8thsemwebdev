@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Loop Step Simulator</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.box {
+    border: 2px solid white;
+    width: 250px;
+    min-height: 200px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.task {
+    background: #22c55e;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.async { background: #3b82f6; }
+.queue { background: #f59e0b; }
+
+button {
+    margin: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#explanation {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Event Loop Step Simulator</h1>
+
+<button onclick="nextStep()">Next Step ▶</button>
+<button onclick="reset()">Reset</button>
+
+<div id="explanation">Click "Next Step" to begin</div>
+
+<div class="container">
+
+    <div class="box">
+        <h3>📦 Call Stack</h3>
+        <div id="stack"></div>
+    </div>
+
+    <div class="box">
+        <h3>🌐 Web APIs</h3>
+        <div id="webapi"></div>
+    </div>
+
+    <div class="box">
+        <h3>📋 Queue</h3>
+        <div id="queue"></div>
+    </div>
+
+</div>
+
+<script>
+let step = 0;
+
+const stack = document.getElementById("stack");
+const webapi = document.getElementById("webapi");
+const queue = document.getElementById("queue");
+const explanation = document.getElementById("explanation");
+
+function create(text, type="") {
+    const div = document.createElement("div");
+    div.className = "task " + type;
+    div.innerText = text;
+    return div;
+}
+
+function nextStep() {
+
+    step++;
+
+    switch(step) {
+
+        case 1:
+            explanation.innerText = "Step 1: 'Start' goes to Call Stack and executes.";
+            stack.appendChild(create("Start"));
+            break;
+
+        case 2:
+            explanation.innerText = "Step 2: 'Start' finished → removed from Call Stack.";
+            stack.innerHTML = "";
+            break;
+
+        case 3:
+            explanation.innerText = "Step 3: setTimeout goes to Web APIs (background).";
+            webapi.appendChild(create("setTimeout (2s)", "async"));
+            break;
+
+        case 4:
+            explanation.innerText = "Step 4: 'End' goes to Call Stack and executes.";
+            stack.appendChild(create("End"));
+            break;
+
+        case 5:
+            explanation.innerText = "Step 5: 'End' finished → Call Stack empty.";
+            stack.innerHTML = "";
+            break;
+
+        case 6:
+            explanation.innerText = "Step 6: Timer done → callback moves to Queue.";
+            webapi.innerHTML = "";
+            queue.appendChild(create("Callback", "queue"));
+            break;
+
+        case 7:
+            explanation.innerText = "Step 7: Event Loop checks → Stack empty → moves callback.";
+            stack.appendChild(queue.firstChild);
+            break;
+
+        case 8:
+            explanation.innerText = "Step 8: Callback executes and is removed.";
+            stack.innerHTML = "";
+            queue.innerHTML = "";
+            break;
+
+        default:
+            explanation.innerText = "All steps complete 🎉 Click Reset.";
+    }
+}
+
+function reset() {
+    step = 0;
+    stack.innerHTML = "";
+    webapi.innerHTML = "";
+    queue.innerHTML = "";
+    explanation.innerText = "Click 'Next Step' to begin";
+}
+</script>
+
+</body>
+</html>

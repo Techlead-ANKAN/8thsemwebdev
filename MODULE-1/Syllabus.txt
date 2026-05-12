@@ -1,0 +1,15 @@
+Prerequisite: Prototype in JavaScript, Inheritance in JavaScript, Understanding Classes in JavaScript (ES6), Function in Javascript, (Arrow function, Synchronous and Async function), Async callbacks, Promise, Callback vs Promise, Async/Await.
+
+Overview NodeJS: Brief History, What is Node.js, Features of Node.js, Elements that compose Node.js, (Node, V8, Libuv and C++), Node.js Process Model, Understanding some important terminologies in JavaScript/Node (Blocking, Synchronous and Asynchronous operation, Callback Functions, Call Stack, Thread pool etc.), How call stack help execution of a program.
+
+Setup Node.js Development Environment: Installation, Node.js Console – REPL, Create Node.js Web Server, Handle HTTP Request
+
+Node Package Manager (NPM) Module: Concepts, Types of Modules, Import/Export module, How the codes inside a module run, Steps to process require function.
+
+
+
+
+==================================================
+PRACTICAL PART: 
+1) Practicing Js
+2) Code on creating server and establishing proper connection

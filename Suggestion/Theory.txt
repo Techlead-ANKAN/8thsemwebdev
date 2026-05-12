@@ -1,0 +1,75 @@
+1) ECMAScript 2015 or ES2015 or often called ES6 is a significant update to JavaScript programming language. Write at least four new features introduced by ES6.
+
+    i) Template Literal
+    ii) Spread Operator
+    iii) Arrow functions
+    iv) Destructuring
+    v) Const and Let keyword for block scoped
+
+2) Define the modules in Node.js? What is the purpose of the module.exports and require() ?
+Explain with an example.
+
+    Modules in Node.js are reusable pieces of codes that can be used in different places. Node.js follows a modular architecture which means that you can split your application into smaller pieces of codes.
+
+    module.exports() ==> It is used to export code from one module so that it can be used in some other file.
+
+    require() ==> it is used to import code from another module
+
+    Example:
+
+    // exporting from math.js
+    fucntion add(a, b){
+        return (a+b)
+    }
+
+    // importing in app.js
+    const math = require("./math")
+    console.log(math.add(2, 4))
+
+
+3) What is promise in Node.js? What is the function of resolve and reject in promise?
+Who is providing these two arguments? What is the initial state and result of a promise? How the state of promise changed to fulfilled and rejected? What are the methods used to register/subscribe the consuming function in promise?
+
+    A promise in node.js is an object that represents the result of an asynchronous operation it can either succeed(return a value) or fail(return an error)
+
+    Syntax:
+
+    const myPromise = new Promise((resolve, reject) => {
+
+    })
+
+    Function of:
+    i) resolve(value) = called when the operation is succeeded. Changes from pending to fulfilled. Passes the result to .then()
+
+    ii) reject(error) = called when the operation is failed. Changes state to rejected. Passes error to .catch()
+
+    They(resolve and reject) are callback functions given by the JS Engine.
+
+    A Promise has 3 states:
+
+    Pending (initial state)
+        Operation not completed yet
+        Result = undefined
+
+    Fulfilled
+        resolve() is called
+        Result = success value
+
+    Rejected
+        reject() is called
+        Result = error
+
+
+    These are the methods used to handle the result:
+
+    1. .then()
+    Runs when promise is fulfilled
+    2. .catch()
+    Runs when promise is rejected
+    3. .finally()
+    Runs always (success or failure)
+
+
+4) What is the Spread Syntax or Spread Operator? Explain it operation with an example.
+What are the main features of async/await syntax? How can you handle error in this syntax?
+What is destructuring in JavaScript ES6?

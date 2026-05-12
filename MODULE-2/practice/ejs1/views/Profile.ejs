@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profile</title>
+</head>
+    <body>
+        <h1>Student Profile</h1>
+
+        <h2>Age: <%= age %></h2>
+
+        <h2>Skills: </h2>
+
+        <ul>
+            <% skills.forEach(skill => { %>
+                <li>
+                    <%= skill%>
+                </li>
+            <% }) %>
+        </ul>
+    </body>
+</html>

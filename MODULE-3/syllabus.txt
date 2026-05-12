@@ -1,0 +1,10 @@
+Event Loop: Architecture of Event Loop, Understanding the Node.js event loop phases and how it executes the JavaScript code. 
+
+Template Engine: Various template engines for Node, Advantage, Using EJS (Embedded JavaScript Template), EJS partial, Introduction to Jade Template Engine.
+
+Working with Form: Form handling process, Validation and sanitization, ServerSide Form Validation using Express-Validator, Body-Parser and EJS.
+
+==================================================
+PRACTICAL PART:
+1) Practice EJS, EJS Partial & Jade template code
+2) Practice form coding

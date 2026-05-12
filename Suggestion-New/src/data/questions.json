@@ -1,0 +1,812 @@
+[
+  {
+    "id": 1,
+    "title": "QUESTION 1",
+    "prompt": "Say you have written the following code in JavaScript:\n\nfunction Animal(legs) { this.legs = legs; }\nAnimal.prototype.walk = function() {\n  console.log('walking on ' + this.legs + ' legs');\n}\n\nNow write a code snippet to do the following:\n- Create a Bird object inheriting the Animal object using Object.create().\n- Add a fly method in Bird.prototype that displays 'Bird can fly too'.\n- Create a pigeon object and call walk and fly.",
+    "answer": {
+      "theory": [
+        "Use Object.create to link Bird.prototype to Animal.prototype.",
+        "Reset the constructor after setting the prototype.",
+        "Create an instance and call both inherited and new methods."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Object.create inheritance",
+          "content": "function Animal(legs) { this.legs = legs; }\nAnimal.prototype.walk = function() {\n  console.log('walking on ' + this.legs + ' legs');\n};\n\nfunction Bird(legs) {\n  Animal.call(this, legs);\n}\nBird.prototype = Object.create(Animal.prototype);\nBird.prototype.constructor = Bird;\nBird.prototype.fly = function() {\n  console.log('Bird can fly too');\n};\n\nconst pigeon = new Bird(2);\npigeon.walk();\npigeon.fly();"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "title": "QUESTION 2",
+    "prompt": "ECMAScript 2015 (ES2015 or ES6) is a significant update to JavaScript.\n\nWrite at least four new features introduced by ES6.\n\nYou have defined a class as shown below:\n\nlet Comedy = class Book2 {\n  constructor(title, author){\n    this.title = title;\n    this.author = author;\n  }\n};\n\nWhat is the output of Comedy.name?",
+    "answer": {
+      "theory": [
+        "ES6 features include let/const, arrow functions, template literals, classes, modules, destructuring, default/rest/spread, and promises.",
+        "Comedy.name returns 'Book2' because a named class expression keeps its inner name."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Class expression name",
+          "content": "let Comedy = class Book2 {\n  constructor(title, author) {\n    this.title = title;\n    this.author = author;\n  }\n};\n\nconsole.log(Comedy.name); // Book2"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "title": "QUESTION 3",
+    "prompt": "Define modules in Node.js.\n\nWhat is the purpose of module.exports and require()? Explain with an example.",
+    "answer": {
+      "theory": [
+        "A module is a reusable file with its own scope that exports values.",
+        "module.exports defines what a module exposes; require() loads it and caches the result.",
+        "Object.create is a simple way to connect prototypes for inheritance."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "CommonJS module example",
+          "content": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// app.js\nconst { add } = require('./math');\nconsole.log(add(2, 3));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "title": "QUESTION 4",
+    "prompt": "What is promise in Node.js?\n\nWhat is the function of resolve and reject in promise?\n\nWho is providing these two arguments?\n\nWhat is the initial state and result of a promise?\n\nHow the state of promise changes to fulfilled and rejected?\n\nWhat are the methods used to register or subscribe the consuming function in promise?",
+    "answer": {
+      "theory": [
+        "A promise represents the future result of an async operation.",
+        "resolve settles the promise as fulfilled with a value; reject settles it as rejected with a reason.",
+        "These functions are provided by the Promise constructor to your executor callback.",
+        "Initial state is pending; result is either fulfilled (value) or rejected (error).",
+        "The state changes when resolve or reject is called.",
+        "Consumers use then(), catch(), and finally()."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Promise creation and consumption",
+          "content": "const p = new Promise((resolve, reject) => {\n  const ok = true;\n  if (ok) resolve('done');\n  else reject(new Error('failed'));\n});\n\np.then((value) => console.log(value))\n  .catch((err) => console.error(err.message))\n  .finally(() => console.log('settled'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "title": "QUESTION 5",
+    "prompt": "What is the Spread Syntax or Spread Operator? Explain its operation with an example.\n\nWhat are the main features of async/await syntax?\n\nHow can you handle error in this syntax?\n\nWhat is destructuring in JavaScript ES6?\n\nSay you have defined following object:\n\nconst task = {\n  id: 'TSK001',\n  name: 'Tiling and Flooring',\n  dates: {\n    startDate: 1644551200000,\n    endDate: 1644969599000\n  },\n  status: 'Completed',\n  tags: [ 'Tower A', 'First Floor', ['Tiling', 'Flooring'] ]\n};\n\nHow can you get dates and tags properties in individual variables by performing nested destructuring on object and array?",
+    "answer": {
+      "theory": [
+        "Spread syntax expands an iterable or object into individual items or properties.",
+        "async/await makes promise-based code read like synchronous code.",
+        "Use try/catch around await to handle errors.",
+        "Destructuring pulls values from objects/arrays into variables in one line.",
+        "Nested destructuring lets you dig into deep structures safely."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Spread example",
+          "content": "const nums = [1, 2, 3];\nconst more = [...nums, 4, 5];\nconsole.log(more);"
+        },
+        {
+          "language": "javascript",
+          "title": "async/await with error handling",
+          "content": "async function loadData() {\n  try {\n    const data = await fetchData();\n    return data;\n  } catch (err) {\n    console.error(err.message);\n    throw err;\n  }\n}"
+        },
+        {
+          "language": "javascript",
+          "title": "Nested destructuring",
+          "content": "const task = {\n  id: 'TSK001',\n  name: 'Tiling and Flooring',\n  dates: {\n    startDate: 1644551200000,\n    endDate: 1644969599000\n  },\n  status: 'Completed',\n  tags: [ 'Tower A', 'First Floor', ['Tiling', 'Flooring'] ]\n};\n\nconst {\n  dates: { startDate, endDate },\n  tags: [tower, floor, [tag1, tag2]]\n} = task;\n\nconsole.log(startDate, endDate, tower, floor, tag1, tag2);"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "title": "QUESTION 6",
+    "prompt": "Explain the purpose of module.exports and require() in Node.js with an example.\n\nWhat is the difference between exports and module.exports?\n\nWhat will happen if you write two module.exports in a file?\n\nHow can you define a local module consisting of more than one .js file in a folder and import it to other module?\n\nSay you have written following code in a file app.js and run it in Node. What will be the output?\n\nmodule.exports = {name: 'Heritage'};\nexports.institute = 'Kolkata';\nconsole.log(exports === module.exports);\nconsole.log(module);",
+    "answer": {
+      "theory": [
+        "module.exports is the real export object; require() loads it from another file.",
+        "exports is just a reference to module.exports until module.exports is reassigned.",
+        "If module.exports is assigned twice, the last assignment wins.",
+        "For a multi-file local module, export everything from an index.js file and require the folder.",
+        "In the given code, exports !== module.exports, so the first log is false; module.exports only contains name: 'Heritage'."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "CommonJS example",
+          "content": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// app.js\nconst { add } = require('./math');\nconsole.log(add(1, 2));"
+        },
+        {
+          "language": "javascript",
+          "title": "Local module with index.js",
+          "content": "// lib/add.js\nmodule.exports = (a, b) => a + b;\n\n// lib/sub.js\nmodule.exports = (a, b) => a - b;\n\n// lib/index.js\nconst add = require('./add');\nconst sub = require('./sub');\nmodule.exports = { add, sub };\n\n// app.js\nconst { add, sub } = require('./lib');\nconsole.log(add(5, 3), sub(5, 3));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "title": "QUESTION 7",
+    "prompt": "In a normal login scenario you need to call the login function with in_email and in_password as parameters.\n\nThis function will get the user from database by calling an asynchronous function getUser(in_email) which will return the user object.\n\nNext check the validity of password by calling another asynchronous function checkPassword(in_password, usrPassword) which will return true if password matches.\n\nIf matched then call another asynchronous function genJWT(in_password) to generate JWT token.\n\nImplement this login function using async/await syntax with appropriate error handling.",
+    "answer": {
+      "theory": [
+        "Use async/await to sequence calls and wrap the flow in try/catch.",
+        "Throw errors on invalid user or password so callers can handle failures."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Async login function",
+          "content": "async function login(in_email, in_password) {\n  try {\n    const user = await getUser(in_email);\n    if (!user) {\n      throw new Error('User not found');\n    }\n\n    const ok = await checkPassword(in_password, user.password);\n    if (!ok) {\n      throw new Error('Invalid password');\n    }\n\n    const token = await genJWT(in_password);\n    return token;\n  } catch (err) {\n    console.error(err.message);\n    throw err;\n  }\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "title": "QUESTION 8",
+    "prompt": "What is the function of resolve and reject in promise?\n\nWho is providing these two arguments?\n\nWhat is the initial state and result of a promise?\n\nHow the state of promise changes to fulfilled and rejected?\n\nWhat are the methods used to registered or subscribed the consuming function in promise?\n\n'Imagine you are a kid. Your mom promises you that she will get you a new phone next week.'\n\nThis is an example of promise which has three states: Pending, Fulfilled, Rejected.\n\nWrite code snippet for creating above promise and consuming that promise.",
+    "answer": {
+      "theory": [
+        "resolve and reject are functions provided by the Promise constructor.",
+        "Initial state is pending, then it becomes fulfilled (value) or rejected (reason).",
+        "State changes only when resolve or reject is called.",
+        "Consumers register with then(), catch(), and finally().",
+        "The promise pattern models real-world future outcomes clearly."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Promise with three states",
+          "content": "const phonePromise = new Promise((resolve, reject) => {\n  const momHappy = true;\n  setTimeout(() => {\n    if (momHappy) {\n      resolve('New phone delivered');\n    } else {\n      reject(new Error('No phone this time'));\n    }\n  }, 1000);\n});\n\nphonePromise\n  .then((msg) => console.log(msg))\n  .catch((err) => console.error(err.message))\n  .finally(() => console.log('Promise settled'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "title": "QUESTION 9",
+    "prompt": "What is the function of Spread operator (...) in JavaScript?\n\nSay you have declared two variable:\n\nvar myName = [['Pinaki','is','my']];\nvar aboutMe = ['Hi', ...myName, 'name.'];\n\nNow answer following questions:\n1) Write a command to clone myName's content into aboutMe using spread operator.\n2) What will be output of console.log(aboutMe)?\n3) Write a command to add one more value 'imaginary' in the myName.\n4) What will be output of console.log(aboutMe) after above change?\nIf this output differs from earlier one what is the reason behind it?",
+    "answer": {
+      "theory": [
+        "Spread expands an array into individual elements.",
+        "aboutMe becomes ['Hi', ['Pinaki', 'is', 'my'], 'name.'].",
+        "Adding a new element to myName does not change aboutMe because spread makes a shallow copy of the top level.",
+        "Only the nested array reference is shared, not the outer array structure."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Spread behavior",
+          "content": "var myName = [[ 'Pinaki', 'is', 'my' ]];\nvar aboutMe = [ 'Hi', ...myName, 'name.' ];\nconsole.log(aboutMe);\n\nmyName.push('imaginary');\nconsole.log(aboutMe);"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "title": "QUESTION 10",
+    "prompt": "Define lexical scope.\n\nWhat is the output of the following code snippet? Explain the reason.\n\nvar noLeg = 4;\n\nfunction animal() {\n  noLeg = 2;\n  walk();\n}\n\nfunction walk() {\n  var noLeg = 6;\n}\n\nanimal();\nconsole.log(noLeg);",
+    "answer": {
+      "theory": [
+        "Lexical scope means variables are resolved based on where functions are written in the code.",
+        "Output is 2 because animal updates the global noLeg; walk uses its own local noLeg."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Lexical scope output",
+          "content": "var noLeg = 4;\n\nfunction animal() {\n  noLeg = 2;\n  walk();\n}\n\nfunction walk() {\n  var noLeg = 6;\n}\n\nanimal();\nconsole.log(noLeg); // 2"
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "title": "QUESTION 11",
+    "prompt": "Say a function outerFun(x) takes a single argument x, and returns a new function divFun(y) which returns the division of x by y. The divFun is defined inside the outerFun.\n\nWhat will be the value of result after execution of the following statement and what is the reason?\n\nconst result = outFn(40)(8);\n\nWhat is Destructuring and where can you use this syntax?\n\nSay you have defined following person objects:\n\nconst person1 = { name: 'Dipak Mukherjee', country: 'USA' };\nconst person2 = { name: 'Pratip Kumar', country: 'India', age: 35 };\n\nWrite suitable destructuring syntax to transfer the property values of the above objects in local variables fullname, place and years respectively. If no age property is defined in the object consider default value 50.\n\nWrite the syntax for swapping two local variables using array destructuring.",
+    "answer": {
+      "theory": [
+        "result is 5 because outFn(40) returns a function that remembers x = 40 (closure) and divides by 8.",
+        "Destructuring is a concise syntax to extract object or array values into variables.",
+        "Array destructuring can swap variables in one line."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Closure result",
+          "content": "function outerFun(x) {\n  return function divFun(y) {\n    return x / y;\n  };\n}\n\nconst result = outerFun(40)(8);\nconsole.log(result); // 5"
+        },
+        {
+          "language": "javascript",
+          "title": "Destructuring and swap",
+          "content": "const person1 = { name: 'Dipak Mukherjee', country: 'USA' };\nconst person2 = { name: 'Pratip Kumar', country: 'India', age: 35 };\n\nconst { name: fullname, country: place } = person1;\nconst { age: years = 50 } = person2;\n\nlet a = 10;\nlet b = 20;\n[a, b] = [b, a];"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "title": "QUESTION 12",
+    "prompt": "What are the three ways of making objects in JavaScript? Give example of each.\n\nWhat are the three ways of writing asynchronous program in JavaScript?\n\nSay you want to access movies from a web site using an API and display the movie list in a console application. Write the code snippet in each way. You can use request object or Axios for this purpose.\n\nCreate a Rectangle object by inheriting Shape object using classical inheritance with Object.create() and ES6 syntax.\n\nThe following code won't print the person's name. It will print undefined. Can you explain why? And how can we fix it?\n\nfunction Person(name) {\n  this.name = name;\n}\n\nPerson.prototype.getName = () => {\n  return this.name;\n};\n\nconst tom = new Person('Tom');\nconsole.log(tom.getName());",
+    "answer": {
+      "theory": [
+        "Objects can be created with literals, constructors (new), and Object.create (or classes).",
+        "Async patterns: callbacks, promises, and async/await.",
+        "Object.create sets the prototype chain; classes provide a cleaner syntax.",
+        "Arrow functions do not have their own this; they capture this from outer scope.",
+        "Use a normal function for prototype methods to access the instance."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Three object creation styles",
+          "content": "const obj1 = { a: 1 };\n\nfunction Person(name) {\n  this.name = name;\n}\nconst obj2 = new Person('Riya');\n\nconst obj3 = Object.create({ role: 'student' });"
+        },
+        {
+          "language": "javascript",
+          "title": "Async with callback (request)",
+          "content": "const request = require('request');\nconst url = 'https://example.com/api/movies';\n\nrequest(url, (err, res, body) => {\n  if (err) return console.error(err.message);\n  const movies = JSON.parse(body);\n  console.log(movies);\n});"
+        },
+        {
+          "language": "javascript",
+          "title": "Async with promise (axios)",
+          "content": "const axios = require('axios');\nconst url = 'https://example.com/api/movies';\n\naxios.get(url)\n  .then((res) => console.log(res.data))\n  .catch((err) => console.error(err.message));"
+        },
+        {
+          "language": "javascript",
+          "title": "Async with async/await",
+          "content": "const axios = require('axios');\nconst url = 'https://example.com/api/movies';\n\nasync function loadMovies() {\n  try {\n    const res = await axios.get(url);\n    console.log(res.data);\n  } catch (err) {\n    console.error(err.message);\n  }\n}\n\nloadMovies();"
+        },
+        {
+          "language": "javascript",
+          "title": "Rectangle inheritance (Object.create)",
+          "content": "function Shape(color) {\n  this.color = color;\n}\nShape.prototype.area = function() {\n  return 0;\n};\n\nfunction Rectangle(w, h, color) {\n  Shape.call(this, color);\n  this.w = w;\n  this.h = h;\n}\nRectangle.prototype = Object.create(Shape.prototype);\nRectangle.prototype.constructor = Rectangle;\nRectangle.prototype.area = function() {\n  return this.w * this.h;\n};"
+        },
+        {
+          "language": "javascript",
+          "title": "Rectangle inheritance (ES6 class)",
+          "content": "class Shape {\n  constructor(color) {\n    this.color = color;\n  }\n  area() {\n    return 0;\n  }\n}\n\nclass Rectangle extends Shape {\n  constructor(w, h, color) {\n    super(color);\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}"
+        },
+        {
+          "language": "javascript",
+          "title": "Fixing this in prototype method",
+          "content": "function Person(name) {\n  this.name = name;\n}\n\nPerson.prototype.getName = function() {\n  return this.name;\n};\n\nconst tom = new Person('Tom');\nconsole.log(tom.getName()); // Tom"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "title": "QUESTION 13",
+    "prompt": "What is Hoisting in JavaScript?\n\nCreate an animal object with leg and ear properties and bark() and jump() methods using object initialization and Object.create function syntax.\n\nSuppose you have following code snippet in the global scope:\n\nconsole.log(rollNo); // 1\nrollNo = 1004;\nconsole.log(rollNo); // 2\nconsole.log(greet('Prakash')); // 3\n\nfunction greet(name){\n  return 'Hello ' + name + '!';\n}\n\nvar rollNo;\n\nWhat will be the output of the lines 1,2 and 3? Justify your answer.\n\nWhat is the output printed in the console and why?\n\nvar noBr = 4;\n\nfunction tree() {\n  noBr = 8;\n  branch();\n}\n\nfunction branch() {\n  var noBr = 6;\n}\n\ntree();\nconsole.log(noBr);",
+    "answer": {
+      "theory": [
+        "Hoisting moves declarations to the top of their scope, so var is initialized to undefined and functions are available.",
+        "Line 1 prints undefined, line 2 prints 1004, line 3 prints 'Hello Prakash!'.",
+        "In the second snippet, noBr becomes 8 in the global scope; the local noBr in branch does not affect it.",
+        "Use Object.create or object literals to build objects with methods."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Object initialization and Object.create",
+          "content": "const animal1 = {\n  leg: 4,\n  ear: 2,\n  bark() {\n    console.log('bark');\n  },\n  jump() {\n    console.log('jump');\n  }\n};\n\nconst animalBase = {\n  bark() {\n    console.log('bark');\n  },\n  jump() {\n    console.log('jump');\n  }\n};\n\nconst animal2 = Object.create(animalBase);\nanimal2.leg = 4;\nanimal2.ear = 2;"
+        },
+        {
+          "language": "javascript",
+          "title": "Hoisting outputs",
+          "content": "console.log(rollNo);\nrollNo = 1004;\nconsole.log(rollNo);\nconsole.log(greet('Prakash'));\n\nfunction greet(name){\n  return 'Hello ' + name + '!';\n}\n\nvar rollNo;"
+        },
+        {
+          "language": "javascript",
+          "title": "Lexical scope output",
+          "content": "var noBr = 4;\n\nfunction tree() {\n  noBr = 8;\n  branch();\n}\n\nfunction branch() {\n  var noBr = 6;\n}\n\ntree();\nconsole.log(noBr); // 8"
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "title": "QUESTION 14",
+    "prompt": "Say you have stored three questions in an array. These questions will be asked one by one and after receiving answer from user the answer will be stored in another array. After exiting the process you write all the answers stored in the array. Write a code snippet using process module of Node.js to satisfy above use case.\n\nWhat are the names of two core modules which are managing module dependency?\n\nWhat are the steps followed to process the require function for loading a file?",
+    "answer": {
+      "theory": [
+        "Use the process module with readline to read user input line by line.",
+        "The core module loader is implemented by the 'module' system and uses 'fs' and 'path' to resolve files.",
+        "require() resolves the path, checks cache, reads the file, wraps it in a function, executes it, and caches exports."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Ask questions and store answers",
+          "content": "const readline = require('readline');\n\nconst questions = [\n  'What is Node.js?',\n  'What is Express?',\n  'What is a promise?'\n];\nconst answers = [];\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet index = 0;\nfunction askNext() {\n  if (index === questions.length) {\n    console.log('Answers:', answers);\n    rl.close();\n    return;\n  }\n  rl.question(questions[index] + ' ', (reply) => {\n    answers.push(reply);\n    index += 1;\n    askNext();\n  });\n}\n\naskNext();"
+        }
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "title": "QUESTION 15",
+    "prompt": "What is the purpose of the process module in NodeJs?\n\nWhy importing of process module is not necessary while using its constructs?\n\nWrite the names of four events exposed by process object.\n\nWrite a code snippet to display a message: 'Process ends ${msg}' when process exited, where msg parameter value is 'successfully'.\n\nExplain the difference between Event and Callback with suitable example.\n\nWrite a code snippet and explain how custom event is raised and handled in NodeJs.",
+    "answer": {
+      "theory": [
+        "process provides information and control over the current Node.js process.",
+        "It is a global object, so you can use it without importing.",
+        "Common events: exit, beforeExit, uncaughtException, unhandledRejection.",
+        "Events are emitted and can have multiple listeners; callbacks are single functions passed to another function.",
+        "Custom events are created with EventEmitter."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Process exit event",
+          "content": "process.on('exit', () => {\n  const msg = 'successfully';\n  console.log(`Process ends ${msg}`);\n});"
+        },
+        {
+          "language": "javascript",
+          "title": "Custom event with EventEmitter",
+          "content": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.on('order:created', (id) => {\n  console.log('Order created:', id);\n});\n\nemitter.emit('order:created', 101);"
+        }
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "title": "QUESTION 16",
+    "prompt": "What is the function of body-parser middleware?\n\nHow can you use it to extract URL encoded data submitted through Post request?\n\nExplain briefly the function of error handling middleware with an example.\n\nFollowing route handler in express will generate an error which will be display in browser as 'Internal Server Error'. Who is responsible for generating that error response?\n\nrouter.get('/bad', (req, res) => {\n  const a = 1;\n  res.send(a + b);\n})\n\nFollowing route handler will throw an error and your application crashes and exits. What is the reason behind it? How can you handle this error gracefully?\n\napp.get('/myroute', async (req, res) => {\n  throw new Error('My error!');\n});",
+    "answer": {
+      "theory": [
+        "body-parser (now built into express) parses request bodies into req.body.",
+        "Use express.urlencoded({ extended: true }) for URL-encoded form data.",
+        "Error-handling middleware has four args: (err, req, res, next).",
+        "Express default error handler generates the 'Internal Server Error' response.",
+        "Async errors can become unhandled promise rejections unless passed to next(err)."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "URL-encoded body parsing",
+          "content": "const express = require('express');\nconst app = express();\n\napp.use(express.urlencoded({ extended: true }));\n\napp.post('/submit', (req, res) => {\n  console.log(req.body);\n  res.send('OK');\n});"
+        },
+        {
+          "language": "javascript",
+          "title": "Error middleware and async handling",
+          "content": "app.get('/myroute', async (req, res, next) => {\n  try {\n    throw new Error('My error!');\n  } catch (err) {\n    next(err);\n  }\n});\n\napp.use((err, req, res, next) => {\n  res.status(500).send('Internal Server Error');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "title": "QUESTION 17",
+    "prompt": "Write down at least five advantages of Express.js.\n\nCreate an express application that will handle following request urls and generate the response. Use Router module of express in separate file exprouter.js and use it in server.js.\n\nRequest URL:\nlocalhost:5000/rt/ -> Heritage Home Page\nlocalhost:5000/rt/about -> About Us\nlocalhost:5000/rt/student/rollNo -> If rollNo = 0 display Not a Student Page otherwise display Student Page\n\nFor every access of the request url the server date will be displayed in console.\n\nYou must display 'Node server is running' in console after starting of the web server.\n\nWhat is the command for running the above web server in node.js?",
+    "answer": {
+      "theory": [
+        "Advantages: minimal and fast, simple routing, strong middleware ecosystem, easy integration, large community.",
+        "Use a router module to keep routes clean and reusable.",
+        "Log the date in a router-level middleware.",
+        "Start the server with app.listen and log a startup message.",
+        "Run with: node server.js."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "exprouter.js",
+          "content": "const express = require('express');\nconst router = express.Router();\n\nrouter.use((req, res, next) => {\n  console.log(new Date().toISOString());\n  next();\n});\n\nrouter.get('/', (req, res) => {\n  res.send('Heritage Home Page');\n});\n\nrouter.get('/about', (req, res) => {\n  res.send('About Us');\n});\n\nrouter.get('/student/:rollNo', (req, res) => {\n  const rollNo = Number(req.params.rollNo);\n  if (rollNo === 0) {\n    return res.send('Not a Student Page');\n  }\n  return res.send('Student Page');\n});\n\nmodule.exports = router;"
+        },
+        {
+          "language": "javascript",
+          "title": "server.js",
+          "content": "const express = require('express');\nconst app = express();\nconst rt = require('./exprouter');\n\napp.use('/rt', rt);\n\napp.listen(5000, () => {\n  console.log('Node server is running');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "title": "QUESTION 18",
+    "prompt": "Following route handler in express will generate an error which will be display in browser 'Internal Server Error'. Who is responsible for generating that error response?\n\nrouter.get('/bad', (req, res) => {\n  const a = 1;\n  res.send(a + b);\n})\n\nFollowing route handler will throw an error and your application crashes and exits. What is the reason behind it? How can you handle this error gracefully?\n\napp.get('/myroute', async (req, res) => {\n  throw new Error('My error!');\n});",
+    "answer": {
+      "theory": [
+        "Express default error handler generates the 500 response for synchronous errors.",
+        "Async errors create rejected promises that are not passed to next(), causing unhandled rejections.",
+        "Wrap async handlers with try/catch and call next(err), then handle it in error middleware."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Graceful async error handling",
+          "content": "app.get('/myroute', async (req, res, next) => {\n  try {\n    throw new Error('My error!');\n  } catch (err) {\n    next(err);\n  }\n});\n\napp.use((err, req, res, next) => {\n  res.status(500).send('Internal Server Error');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "title": "QUESTION 19",
+    "prompt": "Explain the process model of Node.js and how it differs from traditional web server model.\n\nWrite at least four advantages of Node.js.\n\nWhat are the two main dependencies of Node.js?\n\nWhat is the main function of Libuv library in NodeJs?\n\nHow many additional threads are provided by this library by default?\n\nWrite a code snippet for creating web server using http module of Node.js.",
+    "answer": {
+      "theory": [
+        "Node.js uses a single-threaded event loop with non-blocking I/O; traditional servers often use one thread per request.",
+        "Advantages: high concurrency, fast I/O, small memory footprint, large ecosystem, same language on client/server.",
+        "Two main dependencies are the V8 engine and the libuv library.",
+        "libuv provides the event loop, async I/O, and a worker thread pool.",
+        "The default libuv thread pool size is 4 (configurable with UV_THREADPOOL_SIZE)."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "HTTP server with http module",
+          "content": "const http = require('http');\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello from Node');\n});\n\nserver.listen(3000, () => {\n  console.log('Server running on port 3000');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "title": "QUESTION 20",
+    "prompt": "What are the two types of Web frameworks available in the market?\n\nBriefly describe Express.js.\n\nWrite name of at least four frameworks for Node.js used for web application development.\n\nWhat are the tasks generally performed by middleware?\n\nDefine middleware in context of Node.js and briefly describe how Node.js middleware works.",
+    "answer": {
+      "theory": [
+        "Common categories are full-stack (opinionated) frameworks and micro (minimal) frameworks.",
+        "Express.js is a minimal, unopinionated web framework for Node.js.",
+        "Node frameworks: Express, Koa, Hapi, Fastify, Nest, Sails.",
+        "Middleware tasks include logging, auth, parsing bodies, CORS, validation, and error handling.",
+        "Middleware is a function (req, res, next) that runs in order and passes control with next()."
+      ],
+      "code": []
+    }
+  },
+  {
+    "id": 21,
+    "title": "QUESTION 21",
+    "prompt": "You have to create an ActivityGr table in MySQL database name ActivityDB.\n\nAssume MySQL credentials: USER: root, PASSWORD: hit, HOST: localhost.\n\nCreate code snippets in Node to perform following functions:\n- Create database named ActivityDB\n- Create ActivityGr table\n- Show all records stored in the table\n- Write command to execute above code snippets",
+    "answer": {
+      "theory": [
+        "Use mysql2 (or mysql) to connect, create the database, create a table, and query rows.",
+        "Run the file with node, for example: node activity-db.js."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "activity-db.js",
+          "content": "const mysql = require('mysql2/promise');\n\nasync function run() {\n  const conn = await mysql.createConnection({\n    host: 'localhost',\n    user: 'root',\n    password: 'hit'\n  });\n\n  await conn.query('CREATE DATABASE IF NOT EXISTS ActivityDB');\n  await conn.query('USE ActivityDB');\n  await conn.query(`\n    CREATE TABLE IF NOT EXISTS ActivityGr (\n      id INT AUTO_INCREMENT PRIMARY KEY,\n      name VARCHAR(50) NOT NULL,\n      status VARCHAR(20)\n    )\n  `);\n\n  const [rows] = await conn.query('SELECT * FROM ActivityGr');\n  console.log(rows);\n\n  await conn.end();\n}\n\nrun().catch(console.error);"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "title": "QUESTION 22",
+    "prompt": "What is template engine?\n\nSpecify few advantages of Template engine.\n\nGive name of at least three template engines for Node.js.\n\nHow to use EJS in Express application?\n\nWrite down the steps with brief explanation of using EJS template in an Express application.",
+    "answer": {
+      "theory": [
+        "A template engine generates HTML by combining templates with data.",
+        "Advantages: cleaner views, reusable layouts, separation of concerns, faster development.",
+        "Examples: EJS, Pug (Jade), Handlebars, Nunjucks.",
+        "Steps: install ejs, set view engine, create views, and render with res.render()."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "EJS setup in Express",
+          "content": "const express = require('express');\nconst path = require('path');\nconst app = express();\n\napp.set('view engine', 'ejs');\napp.set('views', path.join(__dirname, 'views'));\n\napp.get('/', (req, res) => {\n  res.render('home', { title: 'Home', user: 'Riya' });\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "title": "QUESTION 23",
+    "prompt": "What is partial in EJS?\n\nDevelop an EJS template student.ejs in views folder which will show a list of student names. Use partials: title.ejs, header.ejs, footer.ejs.",
+    "answer": {
+      "theory": [
+        "A partial is a reusable template fragment included inside other views.",
+        "Use <%- include('path') %> to render partials."
+      ],
+      "code": [
+        {
+          "language": "ejs",
+          "title": "views/student.ejs",
+          "content": "<%- include('partials/title', { title: 'Students' }) %>\n<%- include('partials/header') %>\n\n<ul>\n  <% students.forEach((name) => { %>\n    <li><%= name %></li>\n  <% }) %>\n</ul>\n\n<%- include('partials/footer') %>"
+        },
+        {
+          "language": "ejs",
+          "title": "views/partials/title.ejs",
+          "content": "<title><%= title %></title>"
+        },
+        {
+          "language": "ejs",
+          "title": "views/partials/header.ejs",
+          "content": "<header><h1>Student List</h1></header>"
+        },
+        {
+          "language": "ejs",
+          "title": "views/partials/footer.ejs",
+          "content": "<footer><small>End of list</small></footer>"
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "title": "QUESTION 24",
+    "prompt": "Write down the difference between validation and sanitization.\n\nWhy do you need server-side validation?\n\nWhat is express-validator? Why should you use it?\n\nGive names of three standard validator and sanitizer available in express-validator.",
+    "answer": {
+      "theory": [
+        "Validation checks if data is correct; sanitization cleans or transforms data.",
+        "Server-side validation is required because client-side checks can be bypassed.",
+        "express-validator is a middleware library for validating and sanitizing request data.",
+        "It provides declarative rules and consistent error handling.",
+        "Examples: isEmail, isLength, isInt, trim, escape, normalizeEmail."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "express-validator example",
+          "content": "const { check, validationResult } = require('express-validator');\n\napp.post('/signup', [\n  check('email').isEmail().normalizeEmail(),\n  check('password').isLength({ min: 6 }).trim()\n], (req, res) => {\n  const errors = validationResult(req);\n  if (!errors.isEmpty()) {\n    return res.status(400).json({ errors: errors.array() });\n  }\n  res.send('OK');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "title": "QUESTION 25",
+    "prompt": "What is Template?\n\nWhat is the function of Template Engine for Node.js?\n\nWrite the names of at least four template engines for Node.js.\n\nWrite fundamental rules of Jade Template Engine.",
+    "answer": {
+      "theory": [
+        "A template is a reusable HTML structure with placeholders for data.",
+        "Template engines render HTML on the server using data and templates.",
+        "Examples: EJS, Pug (Jade), Handlebars, Nunjucks, Mustache.",
+        "Jade/Pug rules: indentation defines nesting, no closing tags, attributes in parentheses, variables with =, and text after tag names."
+      ],
+      "code": []
+    }
+  },
+  {
+    "id": 26,
+    "title": "QUESTION 26",
+    "prompt": "What is Validation and sanitization?\n\nWhat is express-validator and write down its features?\n\nExplain the syntax and function of check() method of express-validator.",
+    "answer": {
+      "theory": [
+        "Validation checks correctness; sanitization cleans input for safety.",
+        "express-validator provides chainable validators/sanitizers and error collection.",
+        "check('field') selects a field and chains rules like isEmail(), isLength(), trim()."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "check() syntax",
+          "content": "const { check } = require('express-validator');\n\nconst rules = [\n  check('email').isEmail().normalizeEmail(),\n  check('age').isInt({ min: 18 })\n];"
+        }
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "title": "QUESTION 27",
+    "prompt": "Explain the syntax and function of check() method of express-validator.\n\nWhat is the function of validationResult() in express-validator?",
+    "answer": {
+      "theory": [
+        "check('field') selects a request field and applies chained validators/sanitizers.",
+        "validationResult(req) collects validation errors for the current request.",
+        "If errors exist, you can return a 400 response with details."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "validationResult usage",
+          "content": "const { check, validationResult } = require('express-validator');\n\napp.post('/login', [\n  check('email').isEmail(),\n  check('password').isLength({ min: 6 })\n], (req, res) => {\n  const errors = validationResult(req);\n  if (!errors.isEmpty()) {\n    return res.status(400).json({ errors: errors.array() });\n  }\n  res.send('OK');\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "title": "QUESTION 28",
+    "prompt": "What is cookie and its usage in browser environment?\n\nExplain how cookies work with an example.\n\nWrite names of different types of cookies.\n\nWhat is the main difference between a session and a cookie?",
+    "answer": {
+      "theory": [
+        "A cookie is a small key-value pair stored in the browser and sent with requests.",
+        "Cookies are used for sessions, personalization, and tracking.",
+        "Types: session, persistent, secure, HttpOnly, SameSite.",
+        "Sessions are stored on the server; cookies are stored in the browser (often holding a session id)."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Cookie example in Express",
+          "content": "const express = require('express');\nconst cookieParser = require('cookie-parser');\n\nconst app = express();\napp.use(cookieParser());\n\napp.get('/set', (req, res) => {\n  res.cookie('theme', 'light', { httpOnly: true });\n  res.send('Cookie set');\n});\n\napp.get('/get', (req, res) => {\n  res.send('Theme: ' + req.cookies.theme);\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "title": "QUESTION 29",
+    "prompt": "Describe briefly Net module.\n\nExplain at least three key functionalities of this module.\n\nWrite a simple TCP client-server application in Node.js using net module.",
+    "answer": {
+      "theory": [
+        "The net module provides TCP and IPC networking APIs.",
+        "Key features: create TCP servers, create client connections, handle sockets as streams.",
+        "It is event-driven with data, error, and close events on sockets."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "TCP server",
+          "content": "const net = require('net');\n\nconst server = net.createServer((socket) => {\n  socket.write('Welcome');\n  socket.on('data', (data) => {\n    socket.write('Echo: ' + data.toString());\n  });\n});\n\nserver.listen(4000, () => console.log('TCP server on 4000'));"
+        },
+        {
+          "language": "javascript",
+          "title": "TCP client",
+          "content": "const net = require('net');\n\nconst client = net.createConnection({ port: 4000 }, () => {\n  client.write('Hello');\n});\n\nclient.on('data', (data) => {\n  console.log(data.toString());\n  client.end();\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "title": "QUESTION 30",
+    "prompt": "What is the purpose of the Nodemailer and Mailgen packages?\n\nDescribe briefly the steps to be followed for sending emails using nodemailer API.\n\nWhat is Multer?\n\nWhat is the purpose of Multer storage engine?",
+    "answer": {
+      "theory": [
+        "Nodemailer sends emails; Mailgen generates nice HTML email templates.",
+        "Steps: create transporter, define mail options, send with transporter.sendMail().",
+        "Multer is middleware for handling multipart/form-data uploads.",
+        "Its storage engine controls destination and filename of uploaded files."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Nodemailer basic flow",
+          "content": "const nodemailer = require('nodemailer');\n\nconst transporter = nodemailer.createTransport({\n  service: 'gmail',\n  auth: { user: 'you@gmail.com', pass: 'app-password' }\n});\n\ntransporter.sendMail({\n  from: 'you@gmail.com',\n  to: 'friend@example.com',\n  subject: 'Hello',\n  text: 'Hello from Node'\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "title": "QUESTION 31",
+    "prompt": "Develop an Express application using MVC pattern to perform CRUD operation in MySQL table Institute. Use separate Model, Controller, Routes, server.js.",
+    "answer": {
+      "theory": [
+        "MVC separates data access (Model), business logic (Controller), and routing (Routes).",
+        "CRUD includes create, read, update, and delete endpoints."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "MVC skeleton (Institute)",
+          "content": "// models/instituteModel.js\nconst mysql = require('mysql2/promise');\nconst pool = mysql.createPool({ host: 'localhost', user: 'root', password: 'hit', database: 'InstDB' });\n\nexports.create = (data) => pool.query('INSERT INTO Institute (name) VALUES (?)', [data.name]);\nexports.findAll = () => pool.query('SELECT * FROM Institute');\nexports.findById = (id) => pool.query('SELECT * FROM Institute WHERE id = ?', [id]);\nexports.update = (id, data) => pool.query('UPDATE Institute SET name = ? WHERE id = ?', [data.name, id]);\nexports.remove = (id) => pool.query('DELETE FROM Institute WHERE id = ?', [id]);\n\n// controllers/instituteController.js\nconst Model = require('../models/instituteModel');\n\nexports.create = async (req, res, next) => {\n  try {\n    await Model.create(req.body);\n    res.status(201).send('Created');\n  } catch (err) { next(err); }\n};\n\nexports.findAll = async (req, res, next) => {\n  try {\n    const [rows] = await Model.findAll();\n    res.json(rows);\n  } catch (err) { next(err); }\n};\n\nexports.findById = async (req, res, next) => {\n  try {\n    const [rows] = await Model.findById(req.params.id);\n    res.json(rows[0] || null);\n  } catch (err) { next(err); }\n};\n\nexports.update = async (req, res, next) => {\n  try {\n    await Model.update(req.params.id, req.body);\n    res.send('Updated');\n  } catch (err) { next(err); }\n};\n\nexports.remove = async (req, res, next) => {\n  try {\n    await Model.remove(req.params.id);\n    res.send('Deleted');\n  } catch (err) { next(err); }\n};\n\n// routes/instituteRoutes.js\nconst express = require('express');\nconst router = express.Router();\nconst ctrl = require('../controllers/instituteController');\n\nrouter.post('/', ctrl.create);\nrouter.get('/', ctrl.findAll);\nrouter.get('/:id', ctrl.findById);\nrouter.put('/:id', ctrl.update);\nrouter.delete('/:id', ctrl.remove);\n\nmodule.exports = router;\n\n// server.js\nconst express = require('express');\nconst app = express();\nconst instituteRoutes = require('./routes/instituteRoutes');\n\napp.use(express.json());\napp.use('/institutes', instituteRoutes);\n\napp.listen(5000, () => console.log('Server running'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "title": "QUESTION 32",
+    "prompt": "Create an email body using mailgen module. Generate HTML email. Send generated mail body using nodemailer package.",
+    "answer": {
+      "theory": [
+        "Mailgen builds a nice HTML body; Nodemailer sends it as email." 
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Mailgen + Nodemailer",
+          "content": "const nodemailer = require('nodemailer');\nconst Mailgen = require('mailgen');\n\nconst mailgen = new Mailgen({\n  theme: 'default',\n  product: { name: 'Campus Portal', link: 'https://example.com' }\n});\n\nconst emailBody = mailgen.generate({\n  body: {\n    name: 'Student',\n    intro: 'Welcome to the portal!',\n    outro: 'Need help? Reply to this email.'\n  }\n});\n\nconst transporter = nodemailer.createTransport({\n  service: 'gmail',\n  auth: { user: 'you@gmail.com', pass: 'app-password' }\n});\n\ntransporter.sendMail({\n  from: 'you@gmail.com',\n  to: 'student@example.com',\n  subject: 'Welcome',\n  html: emailBody\n});"
+        }
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "title": "QUESTION 33",
+    "prompt": "Develop an Express application using MVC pattern to perform CRUD operation in MySQL table Item.",
+    "answer": {
+      "theory": [
+        "Use the same MVC structure as Institute, but point to the Item table." 
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "MVC skeleton (Item)",
+          "content": "// models/itemModel.js\nconst mysql = require('mysql2/promise');\nconst pool = mysql.createPool({ host: 'localhost', user: 'root', password: 'hit', database: 'InstDB' });\n\nexports.create = (data) => pool.query('INSERT INTO Item (name) VALUES (?)', [data.name]);\nexports.findAll = () => pool.query('SELECT * FROM Item');\nexports.findById = (id) => pool.query('SELECT * FROM Item WHERE id = ?', [id]);\nexports.update = (id, data) => pool.query('UPDATE Item SET name = ? WHERE id = ?', [data.name, id]);\nexports.remove = (id) => pool.query('DELETE FROM Item WHERE id = ?', [id]);\n\n// controllers/itemController.js\nconst Model = require('../models/itemModel');\n\nexports.create = async (req, res, next) => {\n  try {\n    await Model.create(req.body);\n    res.status(201).send('Created');\n  } catch (err) { next(err); }\n};\n\nexports.findAll = async (req, res, next) => {\n  try {\n    const [rows] = await Model.findAll();\n    res.json(rows);\n  } catch (err) { next(err); }\n};\n\nexports.findById = async (req, res, next) => {\n  try {\n    const [rows] = await Model.findById(req.params.id);\n    res.json(rows[0] || null);\n  } catch (err) { next(err); }\n};\n\nexports.update = async (req, res, next) => {\n  try {\n    await Model.update(req.params.id, req.body);\n    res.send('Updated');\n  } catch (err) { next(err); }\n};\n\nexports.remove = async (req, res, next) => {\n  try {\n    await Model.remove(req.params.id);\n    res.send('Deleted');\n  } catch (err) { next(err); }\n};\n\n// routes/itemRoutes.js\nconst express = require('express');\nconst router = express.Router();\nconst ctrl = require('../controllers/itemController');\n\nrouter.post('/', ctrl.create);\nrouter.get('/', ctrl.findAll);\nrouter.get('/:id', ctrl.findById);\nrouter.put('/:id', ctrl.update);\nrouter.delete('/:id', ctrl.remove);\n\nmodule.exports = router;\n\n// server.js\nconst express = require('express');\nconst app = express();\nconst itemRoutes = require('./routes/itemRoutes');\n\napp.use(express.json());\napp.use('/items', itemRoutes);\n\napp.listen(5000, () => console.log('Server running'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "title": "QUESTION 34",
+    "prompt": "Write a simple express application to upload a file using multer package.\n\nConditions:\n- Allow only jpeg/jpg/png\n- Rename uploaded file using Date.now()\n- File size less than 1 MB",
+    "answer": {
+      "theory": [
+        "Use multer with diskStorage to control filename and destination.",
+        "Use fileFilter to allow only certain extensions.",
+        "Set limits.fileSize to restrict upload size."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Multer upload with constraints",
+          "content": "const express = require('express');\nconst multer = require('multer');\nconst path = require('path');\n\nconst app = express();\n\nconst storage = multer.diskStorage({\n  destination: 'uploads/',\n  filename: (req, file, cb) => {\n    const ext = path.extname(file.originalname).toLowerCase();\n    cb(null, Date.now() + ext);\n  }\n});\n\nconst fileFilter = (req, file, cb) => {\n  const ok = /jpeg|jpg|png/.test(file.mimetype);\n  cb(ok ? null : new Error('Invalid file type'), ok);\n};\n\nconst upload = multer({\n  storage,\n  fileFilter,\n  limits: { fileSize: 1024 * 1024 }\n});\n\napp.post('/upload', upload.single('image'), (req, res) => {\n  res.send('Uploaded');\n});\n\napp.listen(5000, () => console.log('Server running'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "title": "QUESTION 35",
+    "prompt": "What is Multipart Data?\n\nBriefly describe features of Multer module.\n\nWrite a simple express application for uploading a single file using Multer package.",
+    "answer": {
+      "theory": [
+        "Multipart data is a form encoding used to send files and text together in HTTP requests.",
+        "Multer parses multipart/form-data and stores files on disk or in memory.",
+        "It provides file filters, size limits, and easy access to uploaded files via req.file."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "Single file upload",
+          "content": "const express = require('express');\nconst multer = require('multer');\n\nconst app = express();\nconst upload = multer({ dest: 'uploads/' });\n\napp.post('/upload', upload.single('file'), (req, res) => {\n  res.send('File saved: ' + req.file.filename);\n});\n\napp.listen(5000, () => console.log('Server running'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "title": "QUESTION 36",
+    "prompt": "Create a REST API using MVC pattern for faculty table in MySQL database InstDB. Perform following operations: Create faculty, Find faculty by id, Update faculty by id.",
+    "answer": {
+      "theory": [
+        "Use MVC with a model for DB access, controller for logic, and routes for endpoints.",
+        "Provide POST /faculty, GET /faculty/:id, PUT /faculty/:id."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "MVC skeleton (Faculty)",
+          "content": "// models/facultyModel.js\nconst mysql = require('mysql2/promise');\nconst pool = mysql.createPool({ host: 'localhost', user: 'root', password: 'hit', database: 'InstDB' });\n\nexports.create = (data) => pool.query('INSERT INTO Faculty (name) VALUES (?)', [data.name]);\nexports.findById = (id) => pool.query('SELECT * FROM Faculty WHERE id = ?', [id]);\nexports.update = (id, data) => pool.query('UPDATE Faculty SET name = ? WHERE id = ?', [data.name, id]);\n\n// controllers/facultyController.js\nconst Model = require('../models/facultyModel');\n\nexports.create = async (req, res, next) => {\n  try {\n    await Model.create(req.body);\n    res.status(201).send('Created');\n  } catch (err) { next(err); }\n};\n\nexports.findById = async (req, res, next) => {\n  try {\n    const [rows] = await Model.findById(req.params.id);\n    res.json(rows[0] || null);\n  } catch (err) { next(err); }\n};\n\nexports.update = async (req, res, next) => {\n  try {\n    await Model.update(req.params.id, req.body);\n    res.send('Updated');\n  } catch (err) { next(err); }\n};\n\n// routes/facultyRoutes.js\nconst express = require('express');\nconst router = express.Router();\nconst ctrl = require('../controllers/facultyController');\n\nrouter.post('/', ctrl.create);\nrouter.get('/:id', ctrl.findById);\nrouter.put('/:id', ctrl.update);\n\nmodule.exports = router;\n\n// server.js\nconst express = require('express');\nconst app = express();\nconst facultyRoutes = require('./routes/facultyRoutes');\n\napp.use(express.json());\napp.use('/faculty', facultyRoutes);\n\napp.listen(5000, () => console.log('Server running'));"
+        }
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "title": "QUESTION 37",
+    "prompt": "What is socket?\n\nWhich Node.js module provides an asynchronous network wrapper over operating system level sockets?\n\nWhat is the purpose of createServer() and createConnection() functions?\n\nWrite a TCP server program which will serve multiple clients. After receiving data from a client it will echo it to all other clients. When a client terminates its connection server will notify all other clients. Write a simple TCP client to test this functionality.",
+    "answer": {
+      "theory": [
+        "A socket is an endpoint for two-way network communication.",
+        "The net module provides async TCP sockets in Node.js.",
+        "createServer() starts a TCP server; createConnection() creates a TCP client.",
+        "Broadcasting requires tracking connected clients and writing to each socket."
+      ],
+      "code": [
+        {
+          "language": "javascript",
+          "title": "TCP broadcast server",
+          "content": "const net = require('net');\n\nconst clients = new Set();\nconst server = net.createServer((socket) => {\n  clients.add(socket);\n  socket.write('Welcome!');\n\n  socket.on('data', (data) => {\n    for (const client of clients) {\n      if (client !== socket) {\n        client.write('Client says: ' + data.toString());\n      }\n    }\n  });\n\n  socket.on('end', () => {\n    clients.delete(socket);\n    for (const client of clients) {\n      client.write('A client disconnected');\n    }\n  });\n});\n\nserver.listen(5001, () => console.log('TCP server on 5001'));"
+        },
+        {
+          "language": "javascript",
+          "title": "TCP client",
+          "content": "const net = require('net');\n\nconst client = net.createConnection({ port: 5001 }, () => {\n  client.write('Hello everyone');\n});\n\nclient.on('data', (data) => {\n  console.log(data.toString());\n});\n\nclient.on('end', () => {\n  console.log('Disconnected');\n});"
+        }
+      ]
+    }
+  }
+]
